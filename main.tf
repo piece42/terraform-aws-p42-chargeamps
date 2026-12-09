@@ -1,5 +1,5 @@
 module "chargeamps_api" {
-  source = "github.com/piece42/terraform-aws-p42_apigateway.git?ref=v1.3.0"
+  source = "github.com/piece42/terraform-aws-p42_apigateway.git?ref=v1.4.1"
   # source = "../terraform-aws-p42_apigateway"
 
   # controlpanel_bucket_name = var.controlpanel_bucket_name
