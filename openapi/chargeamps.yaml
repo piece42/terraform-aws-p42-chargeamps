@@ -7,7 +7,7 @@ info:
     and status changes. See README.md in lambda-cs-p42-chargeamps. All times are UTC. The
     Charge Amps callbacks (web hooks) are deliberately not used, see that README.
   termsOfService: http://swagger.io/terms/
-  version: 0.2.0
+  version: 0.2.1
 externalDocs:
   description: Charge Amps External REST API v5
   url: https://eapi.charge.space/swagger
@@ -276,7 +276,7 @@ paths:
       tags:
       - accounts-mgmt
       summary: Set a login's own API key
-      description: Used when chargeamps_api_key_mode is per_login. Stored KMS-encrypted, never returned or logged.
+      description: Used before the shared key. In chargeamps_api_key_mode shared it also raises a Low issue. Stored KMS-encrypted, never returned or logged.
       operationId: putLocationApiKey
       x-amazon-apigateway-integration:
         payloadFormatVersion: "2.0"
@@ -1029,7 +1029,7 @@ components:
         apiKey:
           type: string
           format: password
-          description: The login's own API key. Required in mode per_login unless one is stored.
+          description: The login's own API key. Optional. Used before the shared key. In mode per_login the login needs one to reach Charge Amps.
       required:
       - email
       - password
@@ -1044,7 +1044,7 @@ components:
         apiKey:
           type: string
           format: password
-          description: The login's own API key. Required in mode per_login unless one is stored.
+          description: The login's own API key. Optional. Used before the shared key. In mode per_login the login needs one to reach Charge Amps.
       required:
       - token
       - refreshToken

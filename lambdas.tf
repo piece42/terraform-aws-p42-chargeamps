@@ -80,6 +80,7 @@ module "chargeamps_history_worker_lambda" {
   environment_variables = {
     "CHARGEAMPS_API_KEY_MODE" = var.chargeamps_api_key_mode
     "POWERTOOLS_LOG_LEVEL"    = "Information"
+    "EVENTBUS_NAME"           = var.eventbus
   }
   tags = merge(local.tags, { Description = "Charge Amps history worker: one month of one charge point per message." })
 }
