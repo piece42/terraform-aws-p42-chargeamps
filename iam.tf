@@ -109,7 +109,7 @@ locals {
     "kms", "events_put"]
     dispatcher     = ["accounts_list"]
     poll_worker    = ["data_write", "accounts_use", "config_read", "kms", "events_put", "history_send", "poll_consume"]
-    history_worker = ["data_write", "accounts_use", "config_read", "kms", "history_consume"]
+    history_worker = ["data_write", "accounts_use", "config_read", "kms", "events_put", "history_consume"]
     event_handler  = ["data_write", "events_put"]
     api            = ["data_read", "synthetic_read", "events_put"]
   }

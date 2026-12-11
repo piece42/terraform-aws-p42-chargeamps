@@ -7,7 +7,7 @@ info:
     and status changes. See README.md in lambda-cs-p42-chargeamps. All times are UTC. The
     Charge Amps callbacks (web hooks) are deliberately not used, see that README.
   termsOfService: http://swagger.io/terms/
-  version: 0.2.0
+  version: 0.2.1
 externalDocs:
   description: Charge Amps External REST API v5
   url: https://eapi.charge.space/swagger
@@ -276,7 +276,7 @@ paths:
       tags:
       - accounts-mgmt
       summary: Set a login's own API key
-      description: Used when chargeamps_api_key_mode is per_login. Stored KMS-encrypted, never returned or logged.
+      description: Used before the shared key. In chargeamps_api_key_mode shared it also raises a Low issue. Stored KMS-encrypted, never returned or logged.
       operationId: putLocationApiKey
       x-amazon-apigateway-integration:
         payloadFormatVersion: "2.0"
@@ -362,7 +362,9 @@ paths:
         502:
           description: Charge Amps failed
         503:
-          description: API key not valid
+          description: API key not valid - or Charge Amps failed or could not be reached
+        504:
+          description: Charge Amps did not answer in time
   /management/locations/{locationid}/chargepoints/refresh:
     post:
       tags:
@@ -395,6 +397,16 @@ paths:
           description: Invalid locationid
         404:
           description: No credentials or tokens are stored for the location
+        403:
+          description: Not allowed
+        409:
+          description: Charge Amps refuses the login
+        502:
+          description: Charge Amps failed
+        503:
+          description: API key not valid - or Charge Amps failed or could not be reached
+        504:
+          description: Charge Amps did not answer in time
         500:
           description: Internal server error
   /management/locations/{locationid}/rfids:
@@ -449,7 +461,9 @@ paths:
         502:
           description: Charge Amps failed
         503:
-          description: API key not valid
+          description: API key not valid - or Charge Amps failed or could not be reached
+        504:
+          description: Charge Amps did not answer in time
     post:
       tags:
       - location-mgmt
@@ -505,7 +519,9 @@ paths:
         502:
           description: Charge Amps failed
         503:
-          description: API key not valid
+          description: API key not valid - or Charge Amps failed or could not be reached
+        504:
+          description: Charge Amps did not answer in time
   /management/locations/{locationid}/rfids/{rfid}:
     get:
       tags:
@@ -562,7 +578,9 @@ paths:
         502:
           description: Charge Amps failed
         503:
-          description: API key not valid
+          description: API key not valid - or Charge Amps failed or could not be reached
+        504:
+          description: Charge Amps did not answer in time
   /management/locations/{locationid}/rfids/{rfid}/revoke:
     put:
       tags:
@@ -599,7 +617,9 @@ paths:
         502:
           description: Charge Amps failed
         503:
-          description: API key not valid
+          description: API key not valid - or Charge Amps failed or could not be reached
+        504:
+          description: Charge Amps did not answer in time
   /management/chargepoints/{chargepointid}/sessions:
     patch:
       tags:
@@ -652,6 +672,16 @@ paths:
           description: Invalid chargepointid, year or month
         404:
           description: Charge point not known for any configured location
+        403:
+          description: Not allowed
+        409:
+          description: Charge Amps refuses the login
+        502:
+          description: Charge Amps failed
+        503:
+          description: API key not valid - or Charge Amps failed or could not be reached
+        504:
+          description: Charge Amps did not answer in time
         500:
           description: Internal server error
   /locations/{locationid}/chargepoints:
@@ -1029,7 +1059,7 @@ components:
         apiKey:
           type: string
           format: password
-          description: The login's own API key. Required in mode per_login unless one is stored.
+          description: The login's own API key. Optional. Used before the shared key. In mode per_login the login needs one to reach Charge Amps.
       required:
       - email
       - password
@@ -1044,7 +1074,7 @@ components:
         apiKey:
           type: string
           format: password
-          description: The login's own API key. Required in mode per_login unless one is stored.
+          description: The login's own API key. Optional. Used before the shared key. In mode per_login the login needs one to reach Charge Amps.
       required:
       - token
       - refreshToken

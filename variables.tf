@@ -197,7 +197,7 @@ variable "data_lake_config" {
 
 variable "chargeamps_api_key_mode" {
   type        = string
-  description = "Whose Charge Amps API key is used: 'shared' = one key for all logins (the SSM parameter), 'per_login' = each login's own key, given through the management API and stored KMS-encrypted in ChargeAmpsAccounts. There is no fallback between them. Load the per-login keys before switching to 'per_login'."
+  description = "Whose Charge Amps API key is used: 'shared' = the login's own key when it has one, else (and when that is refused) the one key in the SSM parameter. 'per_login' = only each login's own key, no fallback. Own keys are given through the management API and stored KMS-encrypted in ChargeAmpsAccounts. Load them before switching to 'per_login'."
   default     = "shared"
 
   validation {

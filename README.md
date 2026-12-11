@@ -36,8 +36,8 @@ corresponding rights in Charge Amps. See `openapi/chargeamps.yaml`.
 
 ## API key mode
 
-`chargeamps_api_key_mode` chooses between one key for all logins (`shared`, default) and a key per login (`per_login`),
-for API licence reasons. In `per_login`:
+`chargeamps_api_key_mode` chooses between `shared` (default) and `per_login`, for API licence reasons. In `shared` a
+login's own key is used when it has one, with the shared key as fallback. In `per_login`:
 
 - Give each login's key as `apiKey` with `PUT .../credentials` (or `.../tokens`), and replace it with
   `PUT /management/accounts/{locationid}/apikey`. Keys are stored KMS-encrypted in `ChargeAmpsAccounts`.

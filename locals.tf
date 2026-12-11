@@ -11,10 +11,10 @@ locals {
   eventbus    = var.eventbus
   api_name    = "PAL - ChargeAmps"
 
-  module_version = "v0.1.12"
+  module_version = "v0.1.13"
   lambda_versions = {
-    chargeamps_mgmt          = "v0.1.6"
-    chargeamps_worker        = "v0.1.4"
+    chargeamps_mgmt          = "v0.1.8"
+    chargeamps_worker        = "v0.1.5"
     chargeamps_event_handler = "v0.1.5"
     chargeamps_api           = "v0.1.7"
   }
