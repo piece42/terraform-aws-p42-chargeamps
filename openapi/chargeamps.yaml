@@ -362,7 +362,9 @@ paths:
         502:
           description: Charge Amps failed
         503:
-          description: API key not valid
+          description: API key not valid - or Charge Amps failed or could not be reached
+        504:
+          description: Charge Amps did not answer in time
   /management/locations/{locationid}/chargepoints/refresh:
     post:
       tags:
@@ -395,6 +397,16 @@ paths:
           description: Invalid locationid
         404:
           description: No credentials or tokens are stored for the location
+        403:
+          description: Not allowed
+        409:
+          description: Charge Amps refuses the login
+        502:
+          description: Charge Amps failed
+        503:
+          description: API key not valid - or Charge Amps failed or could not be reached
+        504:
+          description: Charge Amps did not answer in time
         500:
           description: Internal server error
   /management/locations/{locationid}/rfids:
@@ -449,7 +461,9 @@ paths:
         502:
           description: Charge Amps failed
         503:
-          description: API key not valid
+          description: API key not valid - or Charge Amps failed or could not be reached
+        504:
+          description: Charge Amps did not answer in time
     post:
       tags:
       - location-mgmt
@@ -505,7 +519,9 @@ paths:
         502:
           description: Charge Amps failed
         503:
-          description: API key not valid
+          description: API key not valid - or Charge Amps failed or could not be reached
+        504:
+          description: Charge Amps did not answer in time
   /management/locations/{locationid}/rfids/{rfid}:
     get:
       tags:
@@ -562,7 +578,9 @@ paths:
         502:
           description: Charge Amps failed
         503:
-          description: API key not valid
+          description: API key not valid - or Charge Amps failed or could not be reached
+        504:
+          description: Charge Amps did not answer in time
   /management/locations/{locationid}/rfids/{rfid}/revoke:
     put:
       tags:
@@ -599,7 +617,9 @@ paths:
         502:
           description: Charge Amps failed
         503:
-          description: API key not valid
+          description: API key not valid - or Charge Amps failed or could not be reached
+        504:
+          description: Charge Amps did not answer in time
   /management/chargepoints/{chargepointid}/sessions:
     patch:
       tags:
@@ -652,6 +672,16 @@ paths:
           description: Invalid chargepointid, year or month
         404:
           description: Charge point not known for any configured location
+        403:
+          description: Not allowed
+        409:
+          description: Charge Amps refuses the login
+        502:
+          description: Charge Amps failed
+        503:
+          description: API key not valid - or Charge Amps failed or could not be reached
+        504:
+          description: Charge Amps did not answer in time
         500:
           description: Internal server error
   /locations/{locationid}/chargepoints:
